@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>חיבור טיקטוק · מימד נוסף</title><link rel="stylesheet" href="style.css"></head><body>
+<main><h1>חיבור טיקטוק</h1>
+<p id="m" class="lead">רגע...</p>
+<p><a id="go" class="card" style="display:none;text-align:center;font-weight:bold" href="#">שלב אחרון: לחצו כאן ואז "Create" / "Submit new issue"</a></p>
+<p class="en" style="color:#b9b3c4;font-size:.9rem">MIMAD Publisher · TikTok authorization callback. The one-time code is handed only to the channel owner's private publishing repository, where it is exchanged once and then removed.</p>
+</main>
+<script>
+const q = new URLSearchParams(location.search), code = q.get("code"), st = q.get("state") || "", err = q.get("error");
+const m = document.getElementById("m"), go = document.getElementById("go");
+if (err) { m.textContent = "טיקטוק החזיר שגיאה: " + err + ". אפשר לנסות שוב."; }
+else if (!code) { m.textContent = "אין כאן קוד חיבור. הדף הזה נפתח רק אחרי אישור בטיקטוק."; }
+else {
+  m.textContent = "טיקטוק אישר ✅. נשאר רק לשלוח את הקוד החד-פעמי למערכת הפרסום הפרטית שלך:";
+  const body = "tiktok-code: " + code + "\nstate: " + st + "\n\n(קוד חד-פעמי. המערכת מחליפה אותו ומוחקת אותו מכאן מיד.)";
+  go.href = "https://github.com/orikenenb-lgtm/uri-video-editing/issues/new?title=" + encodeURIComponent("mimad-tiktok-connect") + "&body=" + encodeURIComponent(body);
+  go.style.display = "block";
+  history.replaceState(null, "", location.pathname);
+}
+</script></body></html>
